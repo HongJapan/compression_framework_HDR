@@ -1,0 +1,29 @@
+Target conference length:
+
+Approximately 4 pages.
+
+Required Sections
+
+Title
+
+Abstract
+
+1 Introduction
+
+2 Method
+
+3 Experiments
+
+4 Results
+
+5 Discussion
+
+6 Limitations
+
+7 Conclusion
+
+Target length:
+
+1700-2100 words.
+
+Keep only the information essential for peer review.
