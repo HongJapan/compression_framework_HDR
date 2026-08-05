@@ -6,62 +6,52 @@ Official implementation of the **Holistic Document-level Rewriting (HDR)** frame
 
 ## Overview
 
-HDR compresses an entire scientific paper through holistic rewriting rather than compressing individual sections independently.
+Holistic Document-level Rewriting (HDR) compresses an entire scientific paper by rewriting the manuscript as a whole.
 
-Instead of preserving the original document structure, HDR allows a large language model to reorganize information globally, remove redundancy, and rewrite the manuscript into a shorter version while maintaining the essential scientific content.
+Unlike section-wise compression methods, HDR allows a large language model to reorganize content globally, remove redundancy, improve coherence, and generate a shorter version of the paper while preserving its essential scientific contributions.
 
-This repository accompanies our study on review-preserving scientific paper compression.
-
----
-
-## Framework
-
-Original Paper
-        │
-        ▼
-Whole-document Prompt
-        │
-        ▼
-Large Language Model
-        │
-        ▼
-Holistically Rewritten Paper
-        │
-        ▼
-Compressed Manuscript
+The framework is designed for AI-assisted scientific paper screening, where reducing document length can significantly decrease inference cost while maintaining reliable downstream review quality.
 
 ---
 
-## Key Features
+## Features
 
 - Whole-document compression
-- Global content optimization
-- Flexible document restructuring
-- Multiple target compression budgets
-- Simple pipeline for reproducing experiments
+- Global document optimization
+- Multiple target page budgets
+- Prompt-based compression pipeline
+- Automatic document rendering
+- Batch processing support
 
 ---
 
 ## Repository Structure
 
-```
-.
+```text
+compression_framework_HDR/
+├── batch_runner.py            # Batch compression pipeline
+├── compressor.py              # Core compression engine
+├── config.py                  # Configuration
+├── document_renderer.py       # Render compressed document
+├── gemini_client.py           # Gemini API interface
+├── markdown_cleaner.py        # Markdown post-processing
+├── markdown_converter.py      # Convert source documents to Markdown
+├── prompt_builder.py          # Build compression prompts
+│
 ├── prompts/
-│   ├── system_prompt.txt
-│   └── compression_prompt.txt
+│   ├── common_prompt.txt
+│   ├── 2page.txt
+│   ├── 4page.txt
+│   ├── 6page.txt
+│   └── 8page.txt
 │
-├── src/
-│   ├── compressor.py
-│   ├── parser.py
-│   ├── utils.py
-│   └── ...
+├── templates/
+│   └── article_template.tex
 │
-├── examples/
-│   ├── input/
-│   └── output/
-│
+├── run_compression.py         # Main entry point
 ├── requirements.txt
-└── README.md
+├── LICENSE
+└── test/
 ```
 
 ---
@@ -69,7 +59,7 @@ Compressed Manuscript
 ## Installation
 
 ```bash
-git clone https://github.com/yourname/compression_framework_HDR.git
+git clone https://github.com/USERNAME/compression_framework_HDR.git
 
 cd compression_framework_HDR
 
@@ -78,44 +68,71 @@ pip install -r requirements.txt
 
 ---
 
-## Usage
+## Quick Start
 
-Compress a paper:
+Run compression using
 
 ```bash
-python compress.py \
-    --input sample.pdf \
-    --output compressed.pdf \
-    --pages 3
+python run_compression.py
 ```
 
-or
+Configuration options can be modified in
 
-```python
-from hdr import HDRCompressor
+```
+config.py
+```
 
-compressor = HDRCompressor()
+---
 
-compressor.compress(
-    input_file="paper.pdf",
-    output_file="compressed.pdf",
-    target_pages=3
-)
+## How It Works
+
+The HDR pipeline consists of the following stages:
+
+```
+Scientific Paper
+        │
+        ▼
+Markdown Conversion
+        │
+        ▼
+Prompt Construction
+        │
+        ▼
+LLM-based Holistic Rewriting
+        │
+        ▼
+Markdown Cleaning
+        │
+        ▼
+Document Rendering
+        │
+        ▼
+Compressed Paper
 ```
 
 ---
 
 ## Compression Strategy
 
-HDR performs document-level rewriting.
+HDR performs document-level rewriting instead of compressing sections independently.
 
-Rather than preserving section boundaries, the model is encouraged to:
+The language model is encouraged to
 
-- remove redundancy
-- merge repeated ideas
-- reorganize information
-- improve overall coherence
-- satisfy the target length budget
+- remove redundant information
+- merge repeated concepts
+- improve global coherence
+- reorganize content when appropriate
+- satisfy the target page budget
+
+This enables flexible optimization of the manuscript while preserving its core scientific content.
+
+---
+
+## Requirements
+
+- Python 3.10+
+- Gemini API
+- Dependencies listed in `requirements.txt`
 
 ---
 
